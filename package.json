@@ -32,7 +32,7 @@
   },
   "homepage": "https://github.com/evancohen/smart-mirror",
   "devDependencies": {
-    "eslint": "^6.8.0"
+    "eslint": "^10.16.0"
   },
   "dependencies": {
     "@electron/rebuild": "^3.7.1",
