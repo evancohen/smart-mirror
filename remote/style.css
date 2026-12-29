@@ -92,12 +92,30 @@ code {
 .connected .text-muted, .disconnected .text-muted {
     color: #fff;
 }
+/* Draw the twisties with borders. Unicode ▸/▾ (\25B8/\25BE) turns into
+   missing-glyph boxes on Chromium installs whose UI font lacks them. */
 .expandable > legend:before {
-  content: '\25B8';
-  padding-right: 5px;
+  content: '';
+  display: inline-block;
+  width: 0;
+  height: 0;
+  margin-right: 6px;
+  vertical-align: middle;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 8px solid #333;
 }
 .expanded > legend:before {
-  content: '\25BE';
+  content: '';
+  display: inline-block;
+  width: 0;
+  height: 0;
+  margin-right: 6px;
+  vertical-align: middle;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 8px solid #333;
+  border-bottom: 0;
 }
 
 ._jsonform-array-buttons {

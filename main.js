@@ -22,7 +22,8 @@ app.commandLine.appendSwitch("autoplay-policy", "no-user-gesture-required");
 app.commandLine.appendSwitch("disable-http-cache");
 
 // In the main process:
-require('@electron/remote/main').initialize()
+const remoteMain = require('@electron/remote/main')
+remoteMain.initialize()
 // Prevent the monitor from going to sleep.
 const powerSaveBlocker = electron.powerSaveBlocker;
 powerSaveBlocker.start("prevent-display-sleep");
@@ -136,6 +137,8 @@ function createWindow() {
 
 	// Create the browser window.
 	mainWindow = new BrowserWindow(browserWindowOptions);
+	// Electron >= 14 disables remote unless each WebContents is enabled.
+	remoteMain.enable(mainWindow.webContents);
 
 	// load the plugins found and customize the plugin layout
 	var fn = loader.loadPluginInfo(__dirname + "/index.html", config);
