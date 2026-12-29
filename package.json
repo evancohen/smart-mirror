@@ -6,6 +6,7 @@
   "scripts": {
     "start": "DISPLAY=\"${DISPLAY:=:0}\" LIBGL_ALWAYS_SOFTWARE=1 electron --disable-gpu --disable-gpu-compositing --use-gl=swiftshader main.js ",
     "train-model": "electron scripts/train-model.js",
+    "set-remote-password": "node scripts/set-remote-password.js",
     "sonus": "node sonus.js",
     "motion": "sudo node motion.js",
     "enable-motion": "npm install johnny-five raspi-io",

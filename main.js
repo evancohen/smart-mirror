@@ -256,6 +256,11 @@ if ((config.remote && config.remote.enabled) || firstRun) {
 		mainWindow.reload();
 	});
 
+	remote.on("showRemoteQR", function () {
+		mainWindow.webContents.send("remoteWakeUp", true);
+		mainWindow.webContents.send("showRemoteQR");
+	});
+
 	remote.on("wakeUp", function () {
 		mainWindow.webContents.send("remoteWakeUp", true);
 	});

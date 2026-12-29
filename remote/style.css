@@ -36,6 +36,12 @@ nav {
   float: right;
 }
 
+.navbar-lock {
+  font-size: x-large;
+  margin: 10px 20px 5px 0;
+  float: right;
+}
+
 /* Custom page CSS
 -------------------------------------------------- */
 /* Not required for template or sticky footer method. */
@@ -135,6 +141,27 @@ form.jsonform-hasrequired:after {
 }
 #out {
   display:none;
+}
+
+.pin-form {
+  margin-top: 25px;
+}
+
+#remote-access {
+  margin-top: 10px;
+}
+
+.remote-access-toggle {
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+.password-form {
+  max-width: 400px;
+}
+
+#access-message {
+  margin-top: 15px;
 }
 .top-left {
   top: 10px;

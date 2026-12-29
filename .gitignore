@@ -11,6 +11,9 @@ speech/snowboydecoder.pyc
 speech/snowboydetect.pyc
 .vscode
 keyfile.json
+remote-pin.txt
+remote-auth.json
+remote-auth.json.*.tmp
 smart-mirror*.log
 jsonform
 spotify-token.json

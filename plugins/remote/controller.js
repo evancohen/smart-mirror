@@ -1,4 +1,5 @@
-function Remote($scope, SpeechService, Focus) {
+function Remote($scope, $timeout, SpeechService, Focus) {
+	var hideTimer = null;
 
 	function showRemote() {
 		const interfaces = require('os').networkInterfaces()
@@ -11,11 +12,14 @@ function Remote($scope, SpeechService, Focus) {
 				}
 			}
 		}
+		const pinPath = require('path').join(require('url').fileURLToPath(new URL('.', window.location.href)), 'remote-pin.txt')
+		const pin = require('fs').readFileSync(pinPath, 'utf8').trim()
 		$scope.remoteText = addresses[0] + ":" + config.remote.port;
+		$scope.remotePin = pin;
 		// draw the QR code here; Google's chart API now returns 404 for it
 		const { toSVGString } = require('qrdx/core')
 		const svg = toSVGString({
-			value: "http://" + $scope.remoteText,
+			value: "http://" + $scope.remoteText + "/#pin=" + pin,
 			size: 400,
 			margin: 4,
 			bodyPattern: "square",
@@ -31,6 +35,36 @@ function Remote($scope, SpeechService, Focus) {
 		SpeechService.addCommand('show_remoteQR', function () {
 			showRemote()
 		});
+
+		// Requested from the remote web page before it has the PIN.
+		const ipc = require('electron').ipcRenderer
+		const onShowRemoteQR = function () {
+			$scope.$applyAsync(function () {
+				showRemote()
+				$timeout.cancel(hideTimer)
+				hideTimer = $timeout(function () {
+					if (Focus.get() === 'remote' && !$scope.firstRun) {
+						Focus.change('default')
+					}
+				}, 120000)
+			})
+		}
+		// A remote connected with the right PIN, so the QR code can go away.
+		const onRemoteConnected = function () {
+			$scope.$applyAsync(function () {
+				if (Focus.get() === 'remote' && !$scope.firstRun) {
+					$timeout.cancel(hideTimer)
+					Focus.change('default')
+				}
+			})
+		}
+		ipc.on('showRemoteQR', onShowRemoteQR)
+		ipc.on('connected', onRemoteConnected)
+		$scope.$on('$destroy', function () {
+			ipc.removeListener('showRemoteQR', onShowRemoteQR)
+			ipc.removeListener('connected', onRemoteConnected)
+			$timeout.cancel(hideTimer)
+		})
 	} 
     
 	// First Run
