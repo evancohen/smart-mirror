@@ -39,7 +39,7 @@
     "@electron/remote": "^2.1.3",
     "@fortawesome/fontawesome-free": "^6.7.2",
     "@google-cloud/speech": "^4.2.0",
-    "@grpc/grpc-js": "^1.14.5",
+    "@grpc/grpc-js": "^1.14.6",
     "alphavantage": "^2.5.0",
     "angular": "1.8.3",
     "angular-animate": "1.8.3",
