@@ -61,7 +61,7 @@
     "jsonform": "git+https://github.com/sdetweil/jsonform.git",
     "moment": "^2.31.0",
     "mqtt": "^5.16.0",
-    "pretty-ms": "^7.0.1",
+    "pretty-ms": "^10.0.0",
     "qrdx": "^0.0.66",
     "recorder": "git+https://git@github.com/sdetweil/recorder.git",
     "rrule": "2.8.1",
